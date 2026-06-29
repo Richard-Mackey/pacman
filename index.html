@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pacman</title>
+    <style>
+      div.score-container {
+        float: left;
+      }
+      div.game {
+        float: inline-start;
+        margin-left: 20px;
+        margin-top: 30px;
+      }
+      canvas {
+        background-color: black;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="press-key">Press any key to start</h1>
+    <div class="score-container">
+      <h1 id="high-score">High Score:</h1>
+      <h2 id="current-score">Score:</h2>
+
+      <h2 id="current-level">Level:</h2>
+
+      <h2 id="number-of-lives">Lives:</h2>
+    </div>
+    <div class="game">
+      <canvas id="pacman"></canvas>
+      <br />
+      <button id="restartButton" style="width: 448px">Restart</button>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
