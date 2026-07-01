@@ -26,6 +26,11 @@ export const popUpScore = [];
 export const myCanvas = document.getElementById("pacman");
 export const ctx = myCanvas.getContext("2d");
 export const restartButton = document.getElementById("restartButton");
+export const pauseButton = document.getElementById("pauseButton");
+export const upButton = document.getElementById("up-button");
+export const leftButton = document.getElementById("left-button");
+export const rightButton = document.getElementById("right-button");
+export const downButton = document.getElementById("down-button");
 
 // initial pacman position and movement
 export const pacman = {

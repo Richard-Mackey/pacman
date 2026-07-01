@@ -4,22 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pacman</title>
-    <style>
-      div.score-container {
-        float: left;
-      }
-      div.game {
-        float: inline-start;
-        margin-left: 20px;
-        margin-top: 30px;
-      }
-      canvas {
-        background-color: black;
-      }
-    </style>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <h1 id="press-key">Press any key to start</h1>
     <div class="score-container">
       <h1 id="high-score">High Score:</h1>
       <h2 id="current-score">Score:</h2>
@@ -31,7 +18,15 @@
     <div class="game">
       <canvas id="pacman"></canvas>
       <br />
-      <button id="restartButton" style="width: 448px">Restart</button>
+      <button id="pauseButton">Pause</button>
+      <button id="restartButton">Restart</button>
+      <h1 id="press-key">Press any key to start</h1>
+      <div class="dpad">
+        <button id="up-button">&#8593;</button>
+        <button id="left-button">&#8592;</button>
+        <button id="right-button">&#8594;</button>
+        <button id="down-button">&#8595;</button>
+      </div>
     </div>
 
     <script type="module" src="src/main.js"></script>

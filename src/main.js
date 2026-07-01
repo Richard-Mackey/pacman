@@ -2,6 +2,11 @@
 import {
   state,
   restartButton,
+  pauseButton,
+  upButton,
+  downButton,
+  leftButton,
+  rightButton,
   myCanvas,
   ctx,
   ghosts,
@@ -33,6 +38,7 @@ import {
   waitingToStart,
   startGrid,
   columns,
+  paused,
 } from "./constants.js";
 
 import {
@@ -54,28 +60,61 @@ import {
 import { drawGhost, draw, drawMaze } from "./drawing.js";
 
 restartButton.addEventListener("click", restart);
+pauseButton.addEventListener("click", togglePause);
+
+function togglePause() {
+  if (state.gameState === playing) {
+    pauseButton.textContent = "Resume";
+    state.gameState = paused;
+    stopSiren();
+    stopEyes();
+    stopFrightened();
+  } else if (state.gameState === paused) {
+    pauseButton.textContent = "Pause";
+    state.gameState = playing;
+    if (ghosts.some((g) => g.state === eaten)) {
+      playEyes();
+    }
+    if (ghosts.some((g) => g.state === frightened)) {
+      playFrightened();
+    }
+    if (
+      !ghosts.some((g) => g.state === eaten) &&
+      !ghosts.some((g) => g.state === frightened)
+    ) {
+      playSiren(getSirenIndex());
+    }
+  }
+}
 
 myCanvas.width = 28 * tileSize;
 myCanvas.height = 31 * tileSize;
+
+function startGame() {
+  if (state.gameState === waitingToStart) {
+    startMusic.play();
+    startMusic.addEventListener(
+      "ended",
+      () => {
+        state.gameState = playing;
+        playSiren(0);
+      },
+      { once: true }
+    );
+  }
+}
 
 function init() {
   state.gameState = waitingToStart;
   state.pelletsLeft = countPellets();
   state.pelletsEaten = 0;
 
+  if ("ontouchstart" in window === false) {
+    document.body.classList.add("no-touch");
+  }
+
   window.addEventListener("keydown", (event) => {
-    if (state.gameState === waitingToStart) {
-      startMusic.play();
-      startMusic.addEventListener(
-        "ended",
-        () => {
-          state.gameState = playing;
-          playSiren(0);
-        },
-        { once: true }
-      );
-      return;
-    }
+    startGame();
     switch (event.key) {
       case "ArrowLeft":
         pacman.desiredDirection.dx = -1;
@@ -97,6 +136,35 @@ function init() {
         break;
     }
   });
+
+  downButton.addEventListener("touchstart", (event) => {
+    startGame();
+    pacman.desiredDirection.dy = 1;
+    pacman.desiredDirection.dx = 0;
+    event.preventDefault();
+  });
+
+  upButton.addEventListener("touchstart", (event) => {
+    startGame();
+    pacman.desiredDirection.dy = -1;
+    pacman.desiredDirection.dx = 0;
+    event.preventDefault();
+  });
+
+  leftButton.addEventListener("touchstart", (event) => {
+    startGame();
+    pacman.desiredDirection.dx = -1;
+    pacman.desiredDirection.dy = 0;
+    event.preventDefault();
+  });
+
+  rightButton.addEventListener("touchstart", (event) => {
+    startGame();
+    pacman.desiredDirection.dx = 1;
+    pacman.desiredDirection.dy = 0;
+    event.preventDefault();
+  });
+
   state.score = 0;
   state.ghostModeSchedule = scatter;
   state.modeTimer = 0;
@@ -415,9 +483,12 @@ function update(dt) {
       ghost.direction.dx = newDirection.dx;
       ghost.direction.dy = newDirection.dy;
     }
+    // check whether pacman and ghost collide
+    // omit square root - leave distance as 20 squared = 400
     if (
-      Math.floor(pacman.x / tileSize) === Math.floor(ghost.x / tileSize) &&
-      Math.floor(pacman.y / tileSize) === Math.floor(ghost.y / tileSize)
+      (pacman.x - ghost.x) * (pacman.x - ghost.x) +
+        (pacman.y - ghost.y) * (pacman.y - ghost.y) <=
+      400
     ) {
       if (ghost.state === frightened) {
         ghost.state = eaten;

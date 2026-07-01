@@ -166,8 +166,14 @@ export function draw() {
     "Score: " + state.score;
   document.getElementById("number-of-lives").textContent =
     "Lives: " + state.livesRemaining;
-  if (state.gameState === waitingToStart) {
+  if (
+    state.gameState === waitingToStart &&
+    document.body.classList.contains("no-touch")
+  ) {
     document.getElementById("press-key").textContent = "Press any key to start";
+  } else if (state.gameState === waitingToStart) {
+    document.getElementById("press-key").textContent =
+      "Press any button to start";
   } else {
     document.getElementById("press-key").textContent = "";
   }
@@ -185,8 +191,8 @@ export function drawMaze() {
       const pixelX = x * tileSize;
       const pixelY = y * tileSize;
       ctx.strokeStyle = "#1919a6";
-      ctx.lineWidth = 2;
-      const innerGap = 3;
+      ctx.lineWidth = 3;
+      const innerGap = 2;
       if (grid[y][x] === wall) {
         // top edge
         if (!isWallDrawingCheck(x, y - 1, false)) {

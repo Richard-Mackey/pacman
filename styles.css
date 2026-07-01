@@ -1,0 +1,66 @@
+body {
+  display: flex;
+  flex-direction: row;
+  gap: 20px 30px;
+
+  background-color: black;
+  color: yellow;
+  font-family: monospace;
+
+  canvas {
+    background-color: black;
+    max-width: 100%;
+    height: auto;
+  }
+  #restartButton {
+    width: 100%;
+  }
+  #pauseButton {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  #press-key {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+button {
+  background-color: black;
+  color: yellow;
+  border: 1px solid yellow;
+  font-family: monospace;
+}
+
+body.no-touch .dpad {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+  .dpad {
+    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    grid-template-rows: repeat(3, 40px);
+    grid-template-areas:
+      ".    top    ."
+      "left .      right"
+      ".    bottom .";
+  }
+  #up-button {
+    grid-area: top;
+  }
+  #left-button {
+    grid-area: left;
+  }
+  #right-button {
+    grid-area: right;
+  }
+  #down-button {
+    grid-area: bottom;
+  }
+}

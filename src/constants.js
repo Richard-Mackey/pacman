@@ -1,6 +1,7 @@
 export const playing = 1;
 export const won = 2;
 export const lost = 3;
+export const paused = 4;
 export const scatter = 1;
 export const chase = 2;
 export const frightened = 3;
