@@ -55,6 +55,7 @@ import {
   startMusic,
   eatGhost,
   extraLife,
+  playSound,
 } from "./audio.js";
 
 import { drawGhost, draw, drawMaze } from "./drawing.js";
@@ -92,15 +93,20 @@ myCanvas.height = 31 * tileSize;
 
 function startGame() {
   if (state.gameState === waitingToStart) {
-    startMusic.play();
-    startMusic.addEventListener(
-      "ended",
-      () => {
-        state.gameState = playing;
-        playSiren(0);
-      },
-      { once: true }
-    );
+    if (document.body.classList.contains("no-touch")) {
+      playSound(startMusic);
+      startMusic.addEventListener(
+        "ended",
+        () => {
+          state.gameState = playing;
+          playSiren(0);
+        },
+        { once: true }
+      );
+    } else {
+      state.gameState = playing;
+      playSiren(0);
+    }
   }
 }
 
@@ -205,7 +211,7 @@ function update(dt) {
   ) {
     state.extraLifeGiven = true;
     state.livesRemaining += 1;
-    extraLife.play();
+    playSound(extraLife);
   }
 
   if (state.gameState === losingAnimation) {
@@ -346,9 +352,9 @@ function update(dt) {
       state.pelletsEaten++;
       playSiren(getSirenIndex());
       if (state.pelletsEaten % 2 === 0) {
-        pelletEatenSoundOne.play();
+        playSound(pelletEatenSoundOne);
       } else {
-        pelletEatenSoundTwo.play();
+        playSound(pelletEatenSoundTwo);
       }
     } else if (here === power) {
       grid[myTy][myTx] = empty;
@@ -493,7 +499,7 @@ function update(dt) {
       if (ghost.state === frightened) {
         ghost.state = eaten;
         playEyes();
-        eatGhost.play();
+        playSound(eatGhost);
         state.ghostsEaten++;
 
         popUpScore.push({
@@ -513,7 +519,7 @@ function update(dt) {
         stopSiren();
         stopEyes();
         stopFrightened();
-        pacmanDeathSound.play();
+        playSound(pacmanDeathSound);
         state.deathAnimationTimer = 2.5;
         return;
       }

@@ -46,12 +46,12 @@ export function playSiren(index) {
   }
 
   currentSirenIndex = index;
-  loopAudio[index].firstloop.play();
+  playSound(loopAudio[index].firstloop);
   loopAudio[index].firstloop.addEventListener(
     "ended",
     () => {
       loopAudio[index].main.loop = true;
-      loopAudio[index].main.play();
+      playSound(loopAudio[index].main);
     },
     { once: true }
   );
@@ -67,6 +67,8 @@ export function getSirenIndex() {
 
 export function stopSiren() {
   if (currentSirenIndex === -1) return;
+  loopAudio[currentSirenIndex].firstloop.pause();
+  loopAudio[currentSirenIndex].firstloop.currentTime = 0;
   loopAudio[currentSirenIndex].main.pause();
   loopAudio[currentSirenIndex].main.currentTime = 0;
   currentSirenIndex = -1;
@@ -75,12 +77,12 @@ export function stopSiren() {
 export function playEyes() {
   if (eyesPlaying === true) return;
   eyesPlaying = true;
-  eyesAudio.firstloop.play();
+  playSound(eyesAudio.firstloop);
   eyesAudio.firstloop.addEventListener(
     "ended",
     () => {
       eyesAudio.main.loop = true;
-      eyesAudio.main.play();
+      playSound(eyesAudio.main);
     },
     { once: true }
   );
@@ -90,6 +92,8 @@ export function stopEyes() {
   if (!eyesPlaying) {
     return;
   }
+  eyesAudio.firstloop.pause();
+  eyesAudio.firstloop.currentTime = 0;
   eyesAudio.main.pause();
   eyesAudio.main.currentTime = 0;
   eyesPlaying = false;
@@ -98,12 +102,12 @@ export function stopEyes() {
 export function playFrightened() {
   if (frightenedPlaying === true) return;
   frightenedPlaying = true;
-  frightenedAudio.firstloop.play();
+  playSound(frightenedAudio.firstloop);
   frightenedAudio.firstloop.addEventListener(
     "ended",
     () => {
       frightenedAudio.main.loop = true;
-      frightenedAudio.main.play();
+      playSound(frightenedAudio.main);
     },
     { once: true }
   );
@@ -113,6 +117,8 @@ export function stopFrightened() {
   if (!frightenedPlaying) {
     return;
   }
+  frightenedAudio.firstloop.pause();
+  frightenedAudio.firstloop.currentTime = 0;
   frightenedAudio.main.pause();
   frightenedAudio.main.currentTime = 0;
   frightenedPlaying = false;
@@ -124,3 +130,9 @@ export const pacmanDeathSound = new Audio("/death_0.wav");
 export const startMusic = new Audio("/start.wav");
 export const eatGhost = new Audio("/eat_ghost.wav");
 export const extraLife = new Audio("/extend.wav");
+
+export function playSound(audio) {
+  if (document.body.classList.contains("no-touch")) {
+    audio.play();
+  }
+}
